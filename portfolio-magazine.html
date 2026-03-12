@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MORGAN — Portfolio Vol. IV</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink: #0d0d0d;
+  --paper: #f4f0e8;
+  --paper-dark: #e8e3d8;
+  --gray-light: #c8c2b5;
+  --gray-mid: #8a8478;
+  --gray-dark: #3a3632;
+  --rule: #0d0d0d;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Libre Baskerville', serif;
+  cursor: crosshair;
+  overflow-x: hidden;
+}
+
+/* PAPER TEXTURE */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ─── MASTHEAD ─── */
+.masthead {
+  border-bottom: 3px solid var(--ink);
+  padding: 0 48px;
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  z-index: 100;
+}
+.masthead-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--ink);
+  padding: 8px 0;
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.masthead-kicker { opacity: 0.5; }
+.masthead-date { opacity: 0.5; }
+.masthead-logo {
+  text-align: center;
+  padding: 18px 0 14px;
+  position: relative;
+}
+.logo-title {
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: clamp(3rem, 8vw, 7rem);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--ink);
+}
+.logo-sub {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  font-size: 0.55rem;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  margin-top: 4px;
+}
+.logo-sub::before, .logo-sub::after {
+  content: '';
+  display: block;
+  height: 1px;
+  width: 80px;
+  background: var(--ink);
+  opacity: 0.4;
+}
+.masthead-nav {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  padding: 10px 0 8px;
+  border-top: 1px solid var(--ink);
+  list-style: none;
+}
+.masthead-nav a {
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  transition: opacity 0.2s;
+  font-family: 'Libre Baskerville', serif;
+}
+.masthead-nav a:hover { opacity: 0.4; }
+
+/* ─── COVER / HERO ─── */
+.cover {
+  display: grid;
+  grid-template-columns: 1fr 2px 2fr 2px 1fr;
+  min-height: calc(100vh - 130px);
+  border-bottom: 3px double var(--ink);
+}
+.cover-col-divider { background: var(--ink); }
+
+.cover-left {
+  padding: 48px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: none;
+}
+.cover-vol {
+  font-size: 0.55rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  opacity: 0.4;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  align-self: flex-start;
+}
+.cover-toc {
+  flex: 1;
+  padding-top: 40px;
+}
+.toc-title {
+  font-size: 0.55rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  opacity: 0.4;
+  border-bottom: 1px solid var(--gray-light);
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+}
+.toc-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 9px 0;
+  border-bottom: 1px dotted var(--gray-light);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem;
+}
+.toc-item-title { font-weight: 300; }
+.toc-item-page { font-style: italic; opacity: 0.5; font-size: 0.75rem; }
+.cover-award {
+  border: 1px solid var(--ink);
+  padding: 16px;
+  text-align: center;
+}
+.award-label {
+  font-size: 0.5rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  opacity: 0.4;
+  margin-bottom: 6px;
+}
+.award-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.award-sub { font-size: 0.6rem; opacity: 0.5; letter-spacing: 0.15em; text-transform: uppercase; margin-top: 4px; }
+
+/* CENTER COVER */
+.cover-center {
+  padding: 48px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+.cover-overline {
+  font-size: 0.6rem;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  opacity: 0.45;
+  margin-bottom: 20px;
+}
+.cover-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 6vw, 6.5rem);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  margin-bottom: 32px;
+}
+.cover-headline em {
+  font-style: italic;
+  font-weight: 400;
+}
+.cover-rule {
+  width: 100%;
+  height: 1px;
+  background: var(--ink);
+  margin: 28px 0;
+}
+.cover-deck {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 300;
+  line-height: 1.6;
+  max-width: 480px;
+  opacity: 0.75;
+}
+.cover-credits {
+  margin-top: 40px;
+  display: flex;
+  gap: 48px;
+}
+.credit-item {}
+.credit-role {
+  font-size: 0.5rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  opacity: 0.4;
+  margin-bottom: 4px;
+}
+.credit-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+/* COVER IMAGE BOX */
+.cover-image-box {
+  position: absolute;
+  bottom: 48px;
+  right: 0;
+  width: 240px;
+  height: 320px;
+  background: var(--ink);
+  overflow: hidden;
+}
+.cover-image-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.cover-img-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--paper);
+  opacity: 0.08;
+  user-select: none;
+}
+.cover-img-caption {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  font-size: 0.5rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--paper);
+  opacity: 0.4;
+}
+.cover-barcode {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+}
+.barcode-bars {
+  display: flex;
+  gap: 1px;
+  align-items: flex-end;
+  height: 28px;
+}
+.bar {
+  width: 2px;
+  background: var(--paper);
+  opacity: 0.5;
+}
+
+/* COVER RIGHT */
+.cover-right {
+  padding: 48px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.sidebar-feature {
+  border-top: 2px solid var(--ink);
+  padding-top: 20px;
+}
+.sf-label {
+  font-size: 0.5rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  opacity: 0.4;
+  margin-bottom: 12px;
+}
+.sf-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+.sf-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.7;
+  opacity: 0.6;
+}
+.sidebar-pullquote {
+  border-left: 3px solid var(--ink);
+  padding-left: 20px;
+}
+.pq-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.35;
+}
+.pq-attr {
+  font-size: 0.55rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0.4;
+  margin-top: 12px;
+}
+.sidebar-number {
+  text-align: right;
+}
+.big-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 7rem;
+  font-weight: 900;
+  line-height: 0.85;
+  opacity: 0.07;
+}
+.big-num-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  opacity: 0.35;
+  margin-top: -16px;
+}
+
+/* ─── SPREAD RULE ─── */
+.spread-rule {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 8px 48px;
+  overflow: hidden;
+  background: var(--ink);
+}
+.spread-rule-text {
+  white-space: nowrap;
+  animation: marquee 20s linear infinite;
+  display: flex;
+  gap: 0;
+}
+.srt {
+  font-size: 0.55rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--paper);
+  padding: 0 24px;
+}
+.srt-dot { opacity: 0.3; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ─── WORKS SPREAD ─── */
+.works-spread {
+  padding: 0 48px;
+  border-bottom: 3px double var(--ink);
+}
+.works-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 2px solid var(--ink);
+  padding: 40px 0 32px;
+  align-items: end;
+}
+.works-section-tag {
+  font-size: 0.55rem;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  opacity: 0.4;
+  margin-bottom: 12px;
+}
+.works-section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 4vw, 4.5rem);
+  font-weight: 900;
+  line-height: 0.9;
+}
+.works-section-title em { font-style: italic; font-weight: 400; }
+.works-intro-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 1.8;
+  opacity: 0.65;
+  align-self: end;
+  padding-left: 40px;
+  border-left: 1px solid var(--gray-light);
+}
+
+/* PROJECT ROWS */
+.project-list { padding: 0; }
+
+.project-row {
+  display: grid;
+  grid-template-columns: 60px 1fr 260px 80px;
+  gap: 0;
+  border-bottom: 1px solid var(--gray-light);
+  align-items: stretch;
+  cursor: pointer;
+  transition: background 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.project-row::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: translateX(-101%);
+  transition: transform 0.35s cubic-bezier(0.77,0,0.175,1);
+  z-index: 0;
+}
+.project-row:hover::after { transform: translateX(0); }
+.project-row:hover .pr-num,
+.project-row:hover .pr-main,
+.project-row:hover .pr-thumb-box,
+.project-row:hover .pr-year { color: var(--paper); }
+.project-row:hover .pr-tag { color: var(--paper); opacity: 0.5; }
+.project-row:hover .pr-thumb-inner { background: var(--gray-dark); }
+.project-row > * { position: relative; z-index: 1; }
+
+.pr-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.7rem;
+  opacity: 0.3;
+  padding: 28px 0 28px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--gray-light);
+  font-style: italic;
+}
+.pr-main {
+  padding: 28px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+.pr-tag {
+  font-size: 0.5rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  opacity: 0.4;
+}
+.pr-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.pr-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.9rem;
+  font-weight: 300;
+  font-style: italic;
+  opacity: 0.5;
+}
+.pr-thumb-box {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  border-left: 1px solid var(--gray-light);
+}
+.pr-thumb-inner {
+  width: 100%;
+  height: 80px;
+  background: var(--paper-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-style: italic;
+  font-weight: 900;
+  opacity: 0.15;
+  transition: background 0.2s;
+}
+.pr-year {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  opacity: 0.35;
+  border-left: 1px solid var(--gray-light);
+  writing-mode: vertical-rl;
+}
+
+/* ─── FEATURE SPREAD ─── */
+.feature-spread {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  border-bottom: 3px double var(--ink);
+}
+.fs-divider { background: var(--ink); }
+
+.feature-left {
+  padding: 64px 56px;
+  background: var(--ink);
+  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 560px;
+}
+.feature-issue-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 11rem;
+  font-weight: 900;
+  line-height: 0.85;
+  opacity: 0.06;
+  position: absolute;
+  top: 0;
+  left: 40px;
+}
+.fl-top { position: relative; }
+.fl-overline {
+  font-size: 0.55rem;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  opacity: 0.4;
+  margin-bottom: 20px;
+}
+.fl-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.fl-headline em { font-style: italic; font-weight: 400; }
+.fl-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.85;
+  opacity: 0.65;
+  columns: 2;
+  column-gap: 32px;
+}
+.fl-bottom {
+  border-top: 1px solid rgba(244,240,232,0.2);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.fl-available {
+  font-size: 0.55rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  opacity: 0.4;
+}
+.fl-cta {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--paper);
+  text-decoration: none;
+  border-bottom: 1px solid var(--paper);
+  padding-bottom: 2px;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+.fl-cta:hover { opacity: 1; }
+
+.feature-right {
+  padding: 64px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.skills-editorial {}
+.se-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 12px;
+  margin-bottom: 0;
+}
+.se-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+}
+.se-subtitle { font-size: 0.55rem; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.4; }
+
+.skill-editorial-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--gray-light);
+  gap: 24px;
+}
+.ser-info {}
+.ser-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.ser-detail {
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.35;
+}
+.ser-meter {
+  width: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.ser-pct {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+}
+.ser-bar {
+  width: 100%;
+  height: 2px;
+  background: var(--paper-dark);
+  position: relative;
+}
+.ser-bar-fill {
+  height: 2px;
+  background: var(--ink);
+  animation: barGrow 1.2s ease both;
+}
+@keyframes barGrow { from { width: 0; } }
+
+/* ─── TESTIMONIALS ─── */
+.testimonials {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 3px double var(--ink);
+}
+.testimonial-col {
+  padding: 56px 44px;
+  border-right: 1px solid var(--gray-light);
+}
+.testimonial-col:last-child { border-right: none; }
+.t-mark {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  font-weight: 900;
+  line-height: 0.7;
+  opacity: 0.08;
+  margin-bottom: 8px;
+}
+.t-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.75;
+  opacity: 0.8;
+  margin-bottom: 24px;
+}
+.t-rule {
+  width: 40px;
+  height: 1px;
+  background: var(--ink);
+  margin-bottom: 16px;
+}
+.t-name {
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.t-role { font-size: 0.55rem; opacity: 0.4; letter-spacing: 0.2em; text-transform: uppercase; margin-top: 4px; }
+
+/* ─── CONTACT / BACK COVER ─── */
+.back-cover {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 60vh;
+  border-bottom: 3px solid var(--ink);
+}
+.bc-left {
+  padding: 80px 64px;
+  background: var(--ink);
+  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.bc-bg-text {
+  position: absolute;
+  font-family: 'Playfair Display', serif;
+  font-size: 18rem;
+  font-weight: 900;
+  font-style: italic;
+  opacity: 0.03;
+  bottom: -40px;
+  left: -20px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.bc-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  opacity: 0.4;
+  margin-bottom: 24px;
+  position: relative;
+}
+.bc-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 4vw, 4.5rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  position: relative;
+  margin-bottom: 32px;
+}
+.bc-headline em { font-style: italic; font-weight: 400; }
+.bc-email {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--paper);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(244,240,232,0.3);
+  padding-bottom: 4px;
+  position: relative;
+  display: inline-block;
+  transition: border-color 0.2s;
+}
+.bc-email:hover { border-color: var(--paper); }
+
+.bc-right {
+  padding: 80px 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.bc-colophon {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+.colophon-item {}
+.col-label {
+  font-size: 0.5rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  opacity: 0.35;
+  border-bottom: 1px solid var(--gray-light);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+.col-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.6;
+  opacity: 0.7;
+}
+.bc-social {
+  border-top: 1px solid var(--gray-light);
+  padding-top: 24px;
+  display: flex;
+  gap: 32px;
+}
+.bc-social a {
+  font-size: 0.55rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  opacity: 0.35;
+  transition: opacity 0.2s;
+}
+.bc-social a:hover { opacity: 1; }
+
+/* ─── FOOTER / COLOPHON BAR ─── */
+.colophon-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 48px;
+  border-top: 1px solid var(--gray-light);
+}
+.col-bar-left, .col-bar-right {
+  font-size: 0.5rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  opacity: 0.3;
+}
+.col-bar-center {
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: 1.2rem;
+  opacity: 0.25;
+}
+.page-num {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.cover-headline { animation: fadeIn 0.9s ease both; }
+.cover-deck { animation: fadeIn 0.9s 0.15s ease both; }
+.cover-credits { animation: fadeIn 0.9s 0.25s ease both; }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-top">
+    <span class="masthead-kicker">Creative Portfolio — Volume IV, Issue 01</span>
+    <span></span>
+    <span class="masthead-date">New York · 2025</span>
+  </div>
+  <div class="masthead-logo">
+    <div class="logo-title">Morgan</div>
+    <div class="logo-sub">Creative Direction & Design</div>
+  </div>
+  <ul class="masthead-nav">
+    <li><a href="#works">Works</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Expertise</a></li>
+    <li><a href="#press">Press</a></li>
+    <li><a href="#contact">Commissions</a></li>
+  </ul>
+</header>
+
+<!-- COVER SPREAD -->
+<section class="cover">
+  <div class="cover-left">
+    <div class="cover-vol">Vol. IV — 2025</div>
+    <div class="cover-toc">
+      <div class="toc-title">In this issue</div>
+      <div class="toc-item">
+        <span class="toc-item-title">Selected Works</span>
+        <span class="toc-item-page">p. 02</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-item-title">Brand Identity</span>
+        <span class="toc-item-page">p. 04</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-item-title">Art Direction</span>
+        <span class="toc-item-page">p. 07</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-item-title">Web & Digital</span>
+        <span class="toc-item-page">p. 09</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-item-title">Expertise</span>
+        <span class="toc-item-page">p. 12</span>
+      </div>
+      <div class="toc-item">
+        <span class="toc-item-title">Commissions</span>
+        <span class="toc-item-page">p. 14</span>
+      </div>
+    </div>
+    <div class="cover-award">
+      <div class="award-label">Projects Completed</div>
+      <div class="award-num">52</div>
+      <div class="award-sub">Since 2018</div>
+    </div>
+  </div>
+
+  <div class="cover-col-divider"></div>
+
+  <div class="cover-center">
+    <div class="cover-overline">— Featured Creative Director</div>
+    <h1 class="cover-headline">
+      Where<br>Form<br><em>Meets</em><br>Force.
+    </h1>
+    <div class="cover-rule"></div>
+    <p class="cover-deck">
+      Seven years of building visual identities, editorial systems, and digital experiences for brands that refuse to be ordinary. Work that endures.
+    </p>
+    <div class="cover-credits">
+      <div class="credit-item">
+        <div class="credit-role">Based in</div>
+        <div class="credit-name">New York, NY</div>
+      </div>
+      <div class="credit-item">
+        <div class="credit-role">Discipline</div>
+        <div class="credit-name">Brand & Direction</div>
+      </div>
+      <div class="credit-item">
+        <div class="credit-role">Status</div>
+        <div class="credit-name">Available</div>
+      </div>
+    </div>
+    <div class="cover-image-box">
+      <div class="cover-image-inner">
+        <span class="cover-img-text">M</span>
+        <span class="cover-img-caption">Cover · Vol. IV</span>
+        <div class="cover-barcode">
+          <div class="barcode-bars">
+            <div class="bar" style="height:100%"></div><div class="bar" style="height:60%"></div><div class="bar" style="height:100%"></div><div class="bar" style="height:80%"></div><div class="bar" style="height:100%"></div><div class="bar" style="height:45%"></div><div class="bar" style="height:100%"></div><div class="bar" style="height:70%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:100%"></div><div class="bar" style="height:85%"></div><div class="bar" style="height:40%"></div><div class="bar" style="height:100%"></div><div class="bar" style="height:65%"></div><div class="bar" style="height:100%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-col-divider"></div>
+
+  <div class="cover-right">
+    <div class="sidebar-feature">
+      <div class="sf-label">Latest Project</div>
+      <div class="sf-title">VANTA — Luxury Brand Identity System</div>
+      <div class="sf-body">A complete visual overhaul for an emerging luxury fragrance house — from logotype and packaging to retail environment and digital touchpoints.</div>
+    </div>
+    <div class="sidebar-pullquote">
+      <div class="pq-text">"Morgan doesn't design for the eye. She designs for the gut."</div>
+      <div class="pq-attr">— Creative Review, Spring 2024</div>
+    </div>
+    <div class="sidebar-feature">
+      <div class="sf-label">Recognition</div>
+      <div class="sf-title">Awwwards SOTD · D&AD Shortlist · Print Regional Design Annual</div>
+    </div>
+    <div class="sidebar-number">
+      <div class="big-num">17</div>
+      <div class="big-num-label">Industry awards</div>
+    </div>
+  </div>
+</section>
+
+<!-- SPREAD RULE -->
+<div class="spread-rule">
+  <div class="spread-rule-text">
+    <span class="srt">Brand Identity <span class="srt-dot">◆</span></span>
+    <span class="srt">Art Direction <span class="srt-dot">◆</span></span>
+    <span class="srt">Web Design <span class="srt-dot">◆</span></span>
+    <span class="srt">Type Systems <span class="srt-dot">◆</span></span>
+    <span class="srt">Motion <span class="srt-dot">◆</span></span>
+    <span class="srt">Editorial <span class="srt-dot">◆</span></span>
+    <span class="srt">Photography <span class="srt-dot">◆</span></span>
+    <span class="srt">Brand Identity <span class="srt-dot">◆</span></span>
+    <span class="srt">Art Direction <span class="srt-dot">◆</span></span>
+    <span class="srt">Web Design <span class="srt-dot">◆</span></span>
+    <span class="srt">Type Systems <span class="srt-dot">◆</span></span>
+    <span class="srt">Motion <span class="srt-dot">◆</span></span>
+    <span class="srt">Editorial <span class="srt-dot">◆</span></span>
+    <span class="srt">Photography <span class="srt-dot">◆</span></span>
+  </div>
+</div>
+
+<!-- WORKS SPREAD -->
+<section class="works-spread" id="works">
+  <div class="works-header">
+    <div>
+      <div class="works-section-tag">— Selected Works · 2021–2025</div>
+      <h2 class="works-section-title">The<br><em>Portfolio</em></h2>
+    </div>
+    <div class="works-intro-text">
+      Each project begins with a single question: what does this need to feel like? The answer shapes everything — from the choice of typeface to the weight of a rule, the pace of an animation to the silence between elements.
+    </div>
+  </div>
+
+  <div class="project-list">
+    <div class="project-row">
+      <div class="pr-num">01</div>
+      <div class="pr-main">
+        <div class="pr-tag">Brand Identity · Packaging · Campaign</div>
+        <div class="pr-title">VANTA Fragrance</div>
+        <div class="pr-subtitle">Full rebrand for an emerging luxury perfume house — identity, packaging, print, digital</div>
+      </div>
+      <div class="pr-thumb-box">
+        <div class="pr-thumb-inner">V</div>
+      </div>
+      <div class="pr-year">2025</div>
+    </div>
+    <div class="project-row">
+      <div class="pr-num">02</div>
+      <div class="pr-main">
+        <div class="pr-tag">Editorial Design · Art Direction</div>
+        <div class="pr-title">FORM Quarterly</div>
+        <div class="pr-subtitle">Art direction and layout design for an architecture and interiors publication</div>
+      </div>
+      <div class="pr-thumb-box">
+        <div class="pr-thumb-inner">F</div>
+      </div>
+      <div class="pr-year">2024</div>
+    </div>
+    <div class="project-row">
+      <div class="pr-num">03</div>
+      <div class="pr-main">
+        <div class="pr-tag">Web Design · Motion · UI</div>
+        <div class="pr-title">Silhouette Studio</div>
+        <div class="pr-subtitle">Award-winning portfolio site for a fashion photographer — interaction design and animation</div>
+      </div>
+      <div class="pr-thumb-box">
+        <div class="pr-thumb-inner">S</div>
+      </div>
+      <div class="pr-year">2024</div>
+    </div>
+    <div class="project-row">
+      <div class="pr-num">04</div>
+      <div class="pr-main">
+        <div class="pr-tag">Identity System · Signage</div>
+        <div class="pr-title">Meridian Hotel Group</div>
+        <div class="pr-subtitle">Visual identity and environmental design for a boutique hotel collection across 4 cities</div>
+      </div>
+      <div class="pr-thumb-box">
+        <div class="pr-thumb-inner">M</div>
+      </div>
+      <div class="pr-year">2023</div>
+    </div>
+    <div class="project-row">
+      <div class="pr-num">05</div>
+      <div class="pr-main">
+        <div class="pr-tag">Typeface Design · Type System</div>
+        <div class="pr-title">Ossian Display</div>
+        <div class="pr-subtitle">A custom serif display typeface for Ossian Press — 4 weights, italic, with OpenType features</div>
+      </div>
+      <div class="pr-thumb-box">
+        <div class="pr-thumb-inner">O</div>
+      </div>
+      <div class="pr-year">2022</div>
+    </div>
+    <div class="project-row">
+      <div class="pr-num">06</div>
+      <div class="pr-main">
+        <div class="pr-tag">Campaign · Print · OOH</div>
+        <div class="pr-title">Dusk Skincare</div>
+        <div class="pr-subtitle">Full creative campaign — concept, photography direction, print, and digital rollout</div>
+      </div>
+      <div class="pr-thumb-box">
+        <div class="pr-thumb-inner">D</div>
+      </div>
+      <div class="pr-year">2021</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE SPREAD: ABOUT + SKILLS -->
+<section class="feature-spread" id="about">
+  <div class="feature-left" id="skills">
+    <div class="feature-issue-num">IV</div>
+    <div class="fl-top">
+      <div class="fl-overline">— About the practice</div>
+      <h2 class="fl-headline">
+        Seven years.<br>No<br><em>compromises.</em>
+      </h2>
+    </div>
+    <div class="fl-body">
+      I'm a New York-based creative director working at the intersection of brand, editorial, and digital. My practice is built on the belief that the best design is invisible — you feel it before you see it. I work closely with founders, cultural institutions, and luxury brands who understand that visual identity is not cosmetic. It's structural. Before opening my studio, I spent four years at Wolff Olins and two at a boutique editorial consultancy in London. That collision of brand systems thinking and magazine culture is still the engine of everything I make.
+    </div>
+    <div class="fl-bottom">
+      <div class="fl-available">Currently accepting commissions for Q3 2025</div>
+      <a href="#contact" class="fl-cta">Start a project →</a>
+    </div>
+  </div>
+
+  <div class="fs-divider"></div>
+
+  <div class="feature-right">
+    <div class="skills-editorial">
+      <div class="se-header">
+        <span class="se-title">Expertise</span>
+        <span class="se-subtitle">By discipline</span>
+      </div>
+      <div class="skill-editorial-row">
+        <div class="ser-info">
+          <div class="ser-name">Brand Identity</div>
+          <div class="ser-detail">Logo · Systems · Guidelines · Packaging</div>
+        </div>
+        <div class="ser-meter">
+          <div class="ser-pct">96%</div>
+          <div class="ser-bar"><div class="ser-bar-fill" style="width:96%"></div></div>
+        </div>
+      </div>
+      <div class="skill-editorial-row">
+        <div class="ser-info">
+          <div class="ser-name">Art Direction</div>
+          <div class="ser-detail">Editorial · Photography · Campaign</div>
+        </div>
+        <div class="ser-meter">
+          <div class="ser-pct">91%</div>
+          <div class="ser-bar"><div class="ser-bar-fill" style="width:91%"></div></div>
+        </div>
+      </div>
+      <div class="skill-editorial-row">
+        <div class="ser-info">
+          <div class="ser-name">Web & Digital Design</div>
+          <div class="ser-detail">UI/UX · Framer · Webflow · Interaction</div>
+        </div>
+        <div class="ser-meter">
+          <div class="ser-pct">87%</div>
+          <div class="ser-bar"><div class="ser-bar-fill" style="width:87%"></div></div>
+        </div>
+      </div>
+      <div class="skill-editorial-row">
+        <div class="ser-info">
+          <div class="ser-name">Editorial Design</div>
+          <div class="ser-detail">Books · Magazines · Print · Type</div>
+        </div>
+        <div class="ser-meter">
+          <div class="ser-pct">94%</div>
+          <div class="ser-bar"><div class="ser-bar-fill" style="width:94%"></div></div>
+        </div>
+      </div>
+      <div class="skill-editorial-row">
+        <div class="ser-info">
+          <div class="ser-name">Motion & Animation</div>
+          <div class="ser-detail">After Effects · Lottie · CSS</div>
+        </div>
+        <div class="ser-meter">
+          <div class="ser-pct">79%</div>
+          <div class="ser-bar"><div class="ser-bar-fill" style="width:79%"></div></div>
+        </div>
+      </div>
+      <div class="skill-editorial-row">
+        <div class="ser-info">
+          <div class="ser-name">Type Design</div>
+          <div class="ser-detail">Custom letterforms · Logotypes · Systems</div>
+        </div>
+        <div class="ser-meter">
+          <div class="ser-pct">82%</div>
+          <div class="ser-bar"><div class="ser-bar-fill" style="width:82%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS / TESTIMONIALS -->
+<section class="testimonials" id="press">
+  <div class="testimonial-col">
+    <div class="t-mark">"</div>
+    <div class="t-text">One of the most rigorous and poetic visual thinkers working in brand design today. Her work carries weight in every sense.</div>
+    <div class="t-rule"></div>
+    <div class="t-name">Creative Review</div>
+    <div class="t-role">Spring Issue · 2024</div>
+  </div>
+  <div class="testimonial-col">
+    <div class="t-mark">"</div>
+    <div class="t-text">Working with Morgan completely changed how we understood our own brand. She asked questions we didn't know we needed to answer.</div>
+    <div class="t-rule"></div>
+    <div class="t-name">Elena Hartwell</div>
+    <div class="t-role">Founder, Vanta Fragrances</div>
+  </div>
+  <div class="testimonial-col">
+    <div class="t-mark">"</div>
+    <div class="t-text">Fearless with typography, restrained with color, and absolutely uncompromising with craft. The kind of designer you call first.</div>
+    <div class="t-rule"></div>
+    <div class="t-name">James Okafor</div>
+    <div class="t-role">Editor-in-Chief, FORM Quarterly</div>
+  </div>
+</section>
+
+<!-- BACK COVER / CONTACT -->
+<section class="back-cover" id="contact">
+  <div class="bc-left">
+    <div class="bc-bg-text">Contact</div>
+    <div class="bc-label">— Open for commissions</div>
+    <h2 class="bc-headline">
+      Begin<br>a<br><em>Conversation.</em>
+    </h2>
+    <a href="mailto:studio@morgan.co" class="bc-email">studio@morgan.co</a>
+  </div>
+  <div class="bc-right">
+    <div class="bc-colophon">
+      <div class="colophon-item">
+        <div class="col-label">Studio Location</div>
+        <div class="col-value">New York, NY<br>Available remotely worldwide</div>
+      </div>
+      <div class="colophon-item">
+        <div class="col-label">Response Time</div>
+        <div class="col-value">Within 48 hours<br>for project enquiries</div>
+      </div>
+      <div class="colophon-item">
+        <div class="col-label">Current Availability</div>
+        <div class="col-value">Open for Q3 2025<br>Limited capacity</div>
+      </div>
+      <div class="colophon-item">
+        <div class="col-label">Typical Engagement</div>
+        <div class="col-value">Brand identity · Editorial<br>Web · Campaign</div>
+      </div>
+    </div>
+    <div class="bc-social">
+      <a href="#">Instagram</a>
+      <a href="#">Behance</a>
+      <a href="#">Dribbble</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Are.na</a>
+    </div>
+  </div>
+</section>
+
+<!-- COLOPHON BAR -->
+<footer class="colophon-bar">
+  <span class="col-bar-left">Morgan Studio · Est. 2018 · New York</span>
+  <span class="col-bar-center">Morgan</span>
+  <span class="col-bar-right">Vol. IV, Issue 01 · All rights reserved · <span class="page-num">p. 14</span></span>
+</footer>
+
+</body>
+</html>
